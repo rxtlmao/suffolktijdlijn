@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tijdlijn – Suffolk Regiment</title>
+<style>
+:root{--green:#203b35;--gold:#b88742;--paper:#f6f5f0;--line:#d8ded8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#243832;font:16px/1.5 system-ui,Arial,sans-serif}
+header{background:var(--green);color:white;padding:25px 20px}header div,main{max-width:900px;margin:auto}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,5vw,3rem);margin:0}
+header p{margin:6px 0 0;color:#e3eae5}main{padding:22px 18px 45px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin:0 0 18px}
+h2{font-family:Georgia,serif;font-weight:500;margin:0 0 8px;font-size:1.55rem}
+.instructions{color:#53665f;margin-top:0}
+.timeline{position:relative;margin:20px 0 5px;padding-left:28px}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:10px;width:3px;background:#d8c39e;border-radius:4px}
+.event{position:relative;margin:0 0 17px;padding:13px 14px;background:#fbfbf8;border:1px solid var(--line);border-radius:11px}
+.event:before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+.event strong{display:block;margin-bottom:5px}
+input{font:inherit;padding:9px 10px;border:1px solid #cbd4cd;border-radius:8px;width:145px;max-width:100%}
+input.year{width:125px}
+button{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 15px;font-weight:650;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0}
+button.secondary{background:#e8eee9;color:var(--green)}
+.answer{display:none;margin-top:8px;padding:9px 11px;background:#edf4ee;border-radius:8px;color:#24583b}
+.answer.show{display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note{font-size:.92rem;color:#60716a}
+@media print{body{background:white}header{background:white;color:var(--green);padding:10px 0}header p{color:#333}main{padding:10px 0}.panel{break-inside:avoid}.actions,button{display:none}.event{background:white}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Vul samen de tijdlijn in</h1>
+<p>Het Suffolk Regiment en de bevrijding van Weert</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>De opdracht</h2>
+<p class="instructions">Bekijk samen de dia’s. Zet de gebeurtenissen in de juiste volgorde en vul bij elke gebeurtenis het jaartal of de datum in. Bespreek klassikaal wat er gebeurde.</p>
+<p><strong>Tip:</strong> Gebruik alleen informatie uit jullie presentatie. Je hoeft dit niet uit je hoofd te weten.</p>
+</section>
+<section class="panel">
+<h2>De tijdlijn</h2>
+<p class="note">Vul de ontbrekende jaartallen en datum in. Klik daarna op ‘Toon antwoorden’ om samen te controleren.</p>
+<div class="timeline">
+<div class="event">
+<strong>1. Het Suffolk Regiment wordt opgericht.</strong>
+<label>Jaar: <input class="year" id="y1" placeholder="……"></label>
+<div class="answer" id="a1">1685</div>
+</div>
+<div class="event">
+<strong>2. Het regiment krijgt de naam ‘12th Regiment of Foot’.</strong>
+<label>Jaar: <input class="year" id="y2" placeholder="……"></label>
+<div class="answer" id="a2">1751</div>
+</div>
+<div class="event">
+<strong>3. De naam verandert in ‘East Suffolk Regiment of Foot’.</strong>
+<label>Jaar: <input class="year" id="y3" placeholder="……"></label>
+<div class="answer" id="a3">1782</div>
+</div>
+<div class="event">
+<strong>4. Het regiment krijgt de naam ‘Suffolk Regiment’.</strong>
+<label>Jaar: <input class="year" id="y4" placeholder="……"></label>
+<div class="answer" id="a4">1881</div>
+</div>
+<div class="event">
+<strong>5. Britse soldaten trekken via Budel richting Weert. Weert wordt bevrijd.</strong>
+<label>Datum: <input id="y5" placeholder="……"></label>
+<div class="answer" id="a5">22 september 1944</div>
+</div>
+<div class="event">
+<strong>6. Het Suffolk Regiment houdt op te bestaan onder die naam.</strong>
+<label>Jaar: <input class="year" id="y6" placeholder="……"></label>
+<div class="answer" id="a6">1959</div>
+</div>
+</div>
+<div class="actions">
+<button onclick="toggleAnswers()">Toon antwoorden</button>
+<button class="secondary" onclick="window.print()">Print tijdlijn</button>
+<button class="secondary" onclick="clearFields()">Wis invulling</button>
+</div>
+</section>
+<section class="panel">
+<h2>Bespreek samen</h2>
+<ol>
+<li>Uit welke twee Engelse gebieden kwamen vooral de soldaten?</li>
+<li>Welke route namen de Britse soldaten richting Weert?</li>
+<li>Waarom wordt 22 september nog ieder jaar herdacht?</li>
+</ol>
+<div class="answer" id="discussion">Suffolk en Norfolk. Via Budel. Om de bevrijding van Weert te herdenken.</div>
+<button class="secondary" onclick="document.getElementById('discussion').classList.toggle('show')">Toon bespreekantwoorden</button>
+</section>
+<p class="note">Gebaseerd op de dia’s en tekst die jullie hebben aangeleverd.</p>
+</main>
+<script>
+let visible=false;
+function toggleAnswers(){visible=!visible;document.querySelectorAll('.timeline .answer').forEach(x=>x.classList.toggle('show',visible));document.querySelector('button[onclick="toggleAnswers()"]').textContent=visible?'Verberg antwoorden':'Toon antwoorden';}
+function clearFields(){document.querySelectorAll('input').forEach(x=>x.value='');visible=false;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('show'));document.querySelector('button[onclick="toggleAnswers()"]').textContent='Toon antwoorden';}
+</script>
+</body></html>
